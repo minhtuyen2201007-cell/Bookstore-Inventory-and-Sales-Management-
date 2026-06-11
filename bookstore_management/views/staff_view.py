@@ -8,6 +8,7 @@ import config
 from views.ui_utils import style_treeview, apply_striped_rows
 from services.inventory_service import InventoryService
 from services.sales_service import SalesService
+from views.components.autocomplete_entry import AutocompleteManager
 
 class StaffView(ctk.CTkFrame):
     def __init__(self, master, current_user=None, on_logout=None):
@@ -57,6 +58,9 @@ class StaffView(ctk.CTkFrame):
         )
         self.ent_search.grid(row=0, column=1, padx=20, pady=12, sticky="w")
         self.ent_search.bind("<Return>", lambda e: self._search_and_add())
+        
+        # Autocomplete - hiển thị đề cử khi gõ từng ký tự
+        self.autocomplete = AutocompleteManager(self.ent_search, self._add_to_cart)
         
         # User & Logout
         user_frame = ctk.CTkFrame(header, fg_color="transparent")

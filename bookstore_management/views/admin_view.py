@@ -9,6 +9,9 @@ from views.ui_utils import style_treeview, apply_striped_rows
 from services.inventory_service import InventoryService
 from services.sales_service import SalesService
 from models.book import Book
+from views.components.chart_widget import ChartWidget
+from views.components.low_stock_popup import LowStockPopup
+from views.components.staff_management_tab import StaffManagementTab
 
 class AdminView(ctk.CTkFrame):
     def __init__(self, master, current_user=None, on_logout=None):
@@ -145,6 +148,18 @@ class AdminView(ctk.CTkFrame):
         self.lbl_sold_val = self._create_summary_card(cards_frame, "Tổng sách trong kho", "0", config.COLOR_SUCCESS, 1)
         self.lbl_low_val = self._create_summary_card(cards_frame, "Sắp hết hàng (<10)", "0", config.COLOR_WARNING, 2)
         
+        # Bind click event cho card "Sắp hết hàng" để mở popup chi tiết
+        low_card = self.lbl_low_val.master  # Lấy frame cha (card)
+        low_card.configure(cursor="hand2")
+        low_card.bind("<Button-1>", lambda e: self._show_low_stock_popup())
+        self.lbl_low_val.configure(cursor="hand2")
+        self.lbl_low_val.bind("<Button-1>", lambda e: self._show_low_stock_popup())
+        
+        # Biểu đồ thống kê nhân viên
+        tab.grid_rowconfigure(2, weight=1)
+        self.chart_widget = ChartWidget(tab)
+        self.chart_widget.grid(row=2, column=0, sticky="nsew", pady=(10, 0))
+        
         self._refresh_dashboard()
 
     def _create_summary_card(self, parent, title, value, color, column):
@@ -171,6 +186,14 @@ class AdminView(ctk.CTkFrame):
         # Low stock alerts
         low_stock = InventoryService.get_low_stock_alerts(threshold=10)
         self.lbl_low_val.configure(text=str(len(low_stock)))
+        
+        # Refresh biểu đồ
+        if hasattr(self, 'chart_widget'):
+            self.chart_widget.refresh()
+
+    def _show_low_stock_popup(self):
+        """Mở popup hiển thị chi tiết sách sắp hết hàng."""
+        LowStockPopup(self, threshold=10)
 
     # ======================== INVENTORY ========================
     def _build_inventory_tab(self):
@@ -364,10 +387,8 @@ class AdminView(ctk.CTkFrame):
 
     # ======================== STAFF TAB ========================
     def _build_staff_tab(self):
-        tab = ctk.CTkFrame(self.main_area, fg_color="transparent")
+        tab = StaffManagementTab(self.main_area)
         self.tabs["Quản lý nhân viên"] = tab
-        lbl_title = ctk.CTkLabel(tab, text="Quản lý nhân viên (Coming soon)", font=config.FONT_H2)
-        lbl_title.grid(row=0, column=0, sticky="w", pady=(0, 20))
 
     def _on_logout(self):
         if self.on_logout:
