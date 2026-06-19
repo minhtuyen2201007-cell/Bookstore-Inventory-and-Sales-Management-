@@ -11,6 +11,7 @@ from services.sales_service import SalesService
 from models.book import Book
 from views.components.chart_widget import ChartWidget
 from views.components.low_stock_popup import LowStockPopup
+from views.components.revenue_popup import RevenuePopup
 from views.components.staff_management_tab import StaffManagementTab
 
 class AdminView(ctk.CTkFrame):
@@ -148,6 +149,13 @@ class AdminView(ctk.CTkFrame):
         self.lbl_sold_val = self._create_summary_card(cards_frame, "Tổng sách trong kho", "0", config.COLOR_SUCCESS, 1)
         self.lbl_low_val = self._create_summary_card(cards_frame, "Sắp hết hàng (<10)", "0", config.COLOR_WARNING, 2)
         
+        # Bind click event cho card "Tổng doanh thu" để mở popup chi tiết
+        revenue_card = self.lbl_revenue_val.master
+        revenue_card.configure(cursor="hand2")
+        revenue_card.bind("<Button-1>", lambda e: self._show_revenue_popup())
+        self.lbl_revenue_val.configure(cursor="hand2")
+        self.lbl_revenue_val.bind("<Button-1>", lambda e: self._show_revenue_popup())
+
         # Bind click event cho card "Sắp hết hàng" để mở popup chi tiết
         low_card = self.lbl_low_val.master  # Lấy frame cha (card)
         low_card.configure(cursor="hand2")
@@ -194,6 +202,10 @@ class AdminView(ctk.CTkFrame):
     def _show_low_stock_popup(self):
         """Mở popup hiển thị chi tiết sách sắp hết hàng."""
         LowStockPopup(self, threshold=10)
+        
+    def _show_revenue_popup(self):
+        """Mở popup hiển thị chi tiết doanh thu."""
+        RevenuePopup(self)
 
     # ======================== INVENTORY ========================
     def _build_inventory_tab(self):

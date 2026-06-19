@@ -16,7 +16,8 @@ try:
     from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
     from matplotlib.figure import Figure
     MATPLOTLIB_AVAILABLE = True
-except ImportError:
+except ImportError as e:
+    print(f"[ChartWidget] Import matplotlib lỗi: {e}")
     MATPLOTLIB_AVAILABLE = False
 
 from services.staff_stats_service import StaffStatsService
@@ -28,6 +29,13 @@ class ChartWidget(ctk.CTkFrame):
     def __init__(self, master, **kwargs):
         super().__init__(master, fg_color="transparent", **kwargs)
         self.grid_columnconfigure(0, weight=1)
+
+        # Khởi tạo sẵn các thuộc tính để tránh AttributeError ở nơi khác gọi vào
+        self.year_combo = None
+        self.year_var = None
+        self.charts_frame = None
+        self.canvas = None
+        self.fig = None
 
         if not MATPLOTLIB_AVAILABLE:
             lbl = ctk.CTkLabel(self, text="⚠ Cần cài matplotlib: pip install matplotlib",
@@ -71,8 +79,6 @@ class ChartWidget(ctk.CTkFrame):
         self.charts_frame.grid_columnconfigure(0, weight=1)
         self.charts_frame.grid_rowconfigure(0, weight=1)
 
-        self.canvas = None
-        self.fig = None
         self._draw_charts()
 
     def _on_year_change(self, _event=None):
@@ -80,6 +86,8 @@ class ChartWidget(ctk.CTkFrame):
 
     def refresh(self):
         """Gọi để refresh dữ liệu biểu đồ."""
+        if not MATPLOTLIB_AVAILABLE or self.year_combo is None:
+            return
         # Cập nhật danh sách năm
         years = StaffStatsService.get_available_years()
         self.year_combo.configure(values=[str(y) for y in years])
@@ -102,7 +110,7 @@ class ChartWidget(ctk.CTkFrame):
         bg_color = '#2B2B2B'
         text_color = '#FFFFFF'
         grid_color = '#444444'
-        
+
         self.fig = Figure(figsize=(10, 4), dpi=90, facecolor=bg_color)
 
         if not data:
