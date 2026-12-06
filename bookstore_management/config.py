@@ -1,25 +1,66 @@
-# Application Config
+# Cấu hình ứng dụng Hệ thống Quản lý Thư viện
 
-WINDOW_TITLE = "Hệ thống Quản lý Nhà sách"
-WINDOW_GEOMETRY = "1200x800"
+WINDOW_TITLE = "Hệ thống Quản lý Thư viện"
+WINDOW_GEOMETRY = "1280x780"
+WINDOW_MIN_WIDTH = 1100
+WINDOW_MIN_HEIGHT = 680
 
-# Color Palette (Dark Mode)
-COLOR_BG = "#1A1A1A"            # Background
-COLOR_SURFACE = "#2B2B2B"       # Card/Frame
-COLOR_PRIMARY = "#3B82F6"       # Accent (Xanh dương hiện đại)
-COLOR_SUCCESS = "#10B981"       # Success (Xanh lá)
-COLOR_WARNING = "#F59E0B"       # Warning (Vàng)
-COLOR_DANGER = "#EF4444"        # Danger (Đỏ)
+# Bảng màu Light Mode Thư viện (Trắng giấy ấm + Xanh Navy cổ điển + Xanh Rêu trầm)
+COLOR_BG = "#F5F6F8"
+COLOR_SURFACE = "#FFFFFF"
+COLOR_SIDEBAR = "#1E293B"
+COLOR_SIDEBAR_HOVER = "#273549"
+COLOR_SIDEBAR_ACTIVE = "#2E4057"
+COLOR_SIDEBAR_ACCENT = "#C89B3C"
+COLOR_SIDEBAR_TEXT = "#E2E8F0"
+COLOR_SIDEBAR_MUTED = "#94A3B8"
 
-COLOR_TEXT = "#FFFFFF"          # Main text
-COLOR_TEXT_MUTED = "#A0A0A0"    # Sub text / Placeholder
-COLOR_BORDER = "#333333"        # Border
+COLOR_PRIMARY = "#1D4E89"
+COLOR_PRIMARY_HOVER = "#163B68"
+COLOR_ACCENT = "#2D6A4F"
+COLOR_ACCENT_HOVER = "#23533D"
 
-# Typography
+COLOR_SUCCESS = "#15803D"
+COLOR_WARNING = "#B45309"
+COLOR_DANGER = "#B91C1C"
+COLOR_DANGER_HOVER = "#991B1B"
+COLOR_NEUTRAL_BTN = "#E2E8F0"
+COLOR_NEUTRAL_BTN_HOVER = "#CBD5E1"
+
+COLOR_TEXT = "#1F2937"
+COLOR_TEXT_MUTED = "#64748B"
+COLOR_BORDER = "#DCE1E7"
+COLOR_INPUT_BG = "#FFFFFF"
+COLOR_ROW_ALT = "#F8FAFC"
+COLOR_HEADER_BG = "#EDF2F7"
+
+# Badge trạng thái (nền nhạt, chữ đậm dễ đọc)
+BADGE_INFO_BG = "#E0F2FE"
+BADGE_INFO_FG = "#0369A1"
+
+BADGE_SUCCESS_BG = "#DCFCE7"
+BADGE_SUCCESS_FG = "#15803D"
+
+BADGE_WARNING_BG = "#FEF3C7"
+BADGE_WARNING_FG = "#B45309"
+
+BADGE_DANGER_BG = "#FEE2E2"
+BADGE_DANGER_FG = "#B91C1C"
+
+BADGE_NEUTRAL_BG = "#E2E8F0"
+BADGE_NEUTRAL_FG = "#475569"
+
+# Hệ thống Font chữ chuẩn Desktop
 FONT_FAMILY = "Segoe UI"
-FONT_H1 = (FONT_FAMILY, 32, "bold")
-FONT_H2 = (FONT_FAMILY, 24, "bold")
-FONT_H3 = (FONT_FAMILY, 18, "bold")
-FONT_BODY = (FONT_FAMILY, 14, "normal")
-FONT_BODY_BOLD = (FONT_FAMILY, 14, "bold")
+FONT_H1 = (FONT_FAMILY, 20, "bold")
+FONT_H2 = (FONT_FAMILY, 15, "bold")
+FONT_H3 = (FONT_FAMILY, 13, "bold")
+FONT_BODY = (FONT_FAMILY, 13, "normal")
+FONT_BODY_BOLD = (FONT_FAMILY, 13, "bold")
+FONT_SMALL = (FONT_FAMILY, 12, "normal")
+FONT_SMALL_BOLD = (FONT_FAMILY, 12, "bold")
+FONT_KPI = (FONT_FAMILY, 26, "bold")
 
+# Bo góc thống nhất, tiết chế
+RADIUS_SM = 6
+RADIUS_MD = 8
